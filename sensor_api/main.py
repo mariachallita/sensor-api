@@ -62,7 +62,8 @@ async def list_readings(sensor_id: str | None = None) -> list[Reading]:
     return [r for r in _readings if r.sensor_id == sensor_id]
 
 
-@app.get("/stats/{sensor_id}", response_model=Stats)
+# ":path" lets sensor ids that contain "/" (allowed by R2) reach this route.
+@app.get("/stats/{sensor_id:path}", response_model=Stats)
 async def sensor_stats(sensor_id: str) -> Stats:
     values = [r.value for r in _readings if r.sensor_id == sensor_id]
     if not values:
